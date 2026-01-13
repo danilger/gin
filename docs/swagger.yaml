@@ -1,0 +1,197 @@
+basePath: /api/v1
+definitions:
+  models.Book:
+    description: Информация о книге
+    properties:
+      author:
+        description: Автор книги
+        example: Alan A. A. Donovan & Brian W. Kernighan
+        type: string
+      id:
+        description: ID книги (генерируется автоматически)
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      title:
+        description: Название книги
+        example: The Go Programming Language
+        type: string
+      year:
+        description: Год издания
+        example: 2015
+        type: integer
+    type: object
+  models.ErrorResponse:
+    properties:
+      error:
+        example: Book not found
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+    url: http://www.example.com/support
+  description: Это простое CRUD API для управления книгами
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Bookstore API
+  version: "1.0"
+paths:
+  /books:
+    get:
+      consumes:
+      - application/json
+      description: Получить список всех книг в хранилище
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Успешный ответ
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Получить список всех книг
+      tags:
+      - books
+    post:
+      consumes:
+      - application/json
+      description: Добавить новую книгу в хранилище
+      parameters:
+      - description: Данные книги
+        in: body
+        name: book
+        required: true
+        schema:
+          $ref: '#/definitions/models.Book'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Книга успешно создана
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Неверные входные данные
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Создать новую книгу
+      tags:
+      - books
+  /books/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Удалить книгу из хранилища
+      parameters:
+      - description: ID книги
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Книга успешно удалена
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Книга не найдена
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Удалить книгу
+      tags:
+      - books
+    get:
+      consumes:
+      - application/json
+      description: Получить информацию о конкретной книге по её ID
+      parameters:
+      - description: ID книги
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Успешный ответ
+          schema:
+            $ref: '#/definitions/models.Book'
+        "404":
+          description: Книга не найдена
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Получить книгу по ID
+      tags:
+      - books
+    put:
+      consumes:
+      - application/json
+      description: Обновить информацию о существующей книге
+      parameters:
+      - description: ID книги
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Обновленные данные книги
+        in: body
+        name: book
+        required: true
+        schema:
+          $ref: '#/definitions/models.Book'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Книга успешно обновлена
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Неверные входные данные
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Книга не найдена
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Обновить книгу
+      tags:
+      - books
+  /health:
+    get:
+      consumes:
+      - application/json
+      description: Проверка состояния сервера и количества книг
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Сервер работает
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Проверка здоровья сервера
+      tags:
+      - health
+schemes:
+- http
+swagger: "2.0"
